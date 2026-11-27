@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShopSure | Everyday essentials</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" data-view="shop"><span class="brand-mark">S</span> ShopSure</a>
+  <nav><button class="nav-link active" data-view="shop">Shop</button><button class="nav-link" data-view="account">Account</button></nav>
+  <button class="cart-button" data-view="cart">Cart <span id="cart-count">0</span></button>
+</header>
+<main>
+  <section id="shop-view" class="view">
+    <div class="hero"><div><p class="eyebrow">THOUGHTFUL FINDS, EVERY DAY</p><h1>Good things.<br><em>Better choices.</em></h1><p>Discover useful essentials for work, home and everywhere in between.</p><button class="primary" id="browse-products">Explore collection</button></div><div class="hero-art"><div class="art-card">CURATED<br><strong>FOR YOU</strong><span>✳</span></div></div></div>
+    <div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>Find your next favourite</h2></div><span class="muted" id="product-count"></span></div>
+    <div class="toolbar"><input id="search" type="search" placeholder="Search products…" aria-label="Search products"><select id="category"><option value="all">All categories</option><option>Tech</option><option>Home</option><option>Accessories</option><option>Wellness</option></select><select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+    <div id="products" class="product-grid"></div><p id="empty-products" class="empty hidden">No products match your search. Try another term or category.</p>
+  </section>
+
+  <section id="account-view" class="view hidden">
+    <div class="narrow"><p class="eyebrow">YOUR SHOPSure ACCOUNT</p><h1>Welcome back.</h1><p class="muted">Create a demo account or sign in to continue. This is local demonstration authentication only.</p>
+      <div id="auth-status" class="notice hidden"></div>
+      <div class="auth-grid">
+        <form id="register-form" class="panel"><h2>Create account</h2><label>Full name<input name="name" required minlength="2" maxlength="60" placeholder="Aarav Shah"></label><label>Email<input name="email" type="email" required placeholder="you@example.com"></label><label>Password<input name="password" type="password" required minlength="8" maxlength="32" placeholder="At least 8 characters"></label><button class="primary full">Register</button></form>
+        <form id="login-form" class="panel"><h2>Sign in</h2><label>Email<input name="email" type="email" required placeholder="you@example.com"></label><label>Password<input name="password" type="password" required placeholder="Your password"></label><button class="primary full">Sign in</button><button type="button" class="text-button" id="logout">Log out</button></form>
+      </div><p class="tiny">Demo account: demo@shopsure.test / DemoPass123 (register it first if it does not exist).</p>
+    </div>
+  </section>
+
+  <section id="cart-view" class="view hidden">
+    <div class="section-heading"><div><p class="eyebrow">YOUR SELECTION</p><h1>Shopping cart</h1></div><button class="text-button" data-view="shop">Continue shopping ←</button></div>
+    <div id="cart-content"></div>
+  </section>
+
+  <section id="checkout-view" class="view hidden">
+    <div class="section-heading"><div><p class="eyebrow">ALMOST THERE</p><h1>Checkout</h1></div></div>
+    <div class="checkout-layout"><form id="checkout-form" class="panel"><h2>Delivery details</h2>
+      <label>Customer name<input name="name" required minlength="2" maxlength="60"></label>
+      <label>Email<input name="email" type="email" required></label>
+      <label>Phone number<input name="phone" inputmode="numeric" required placeholder="10 digit mobile number"></label>
+      <label>Address<input name="address" required minlength="5" maxlength="120"></label>
+      <div class="two-col"><label>City<input name="city" required minlength="2"></label><label>Postal code<input name="postal" inputmode="numeric" required placeholder="6 digits"></label></div>
+      <p id="checkout-error" class="error" role="alert"></p><button class="primary full">Place demo order</button>
+    </form><aside class="panel order-aside"><h2>Order summary</h2><div id="checkout-summary"></div></aside></div>
+  </section>
+
+  <section id="confirmation-view" class="view hidden"><div class="confirmation panel"><div class="success-icon">✓</div><p class="eyebrow">ORDER PLACED</p><h1>Thank you!</h1><p>Your demo order has been created.</p><p class="muted" id="order-id"></p><div id="order-summary"></div><button class="primary" data-view="shop">Return to shopping</button></div></section>
+</main>
+<footer><span>ShopSure</span><span>Demo storefront · No real payments or shipping</span></footer>
+<script src="script.js"></script>
+</body></html>
